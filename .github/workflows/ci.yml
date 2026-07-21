@@ -24,4 +24,6 @@ jobs:
           pip install pytest
 
       - name: Run Tests
-        run: pytest
+        run: |
+          export PYTHONPATH=$GITHUB_WORKSPACE
+          python -m pytest
