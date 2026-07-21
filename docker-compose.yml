@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    container_name: employee_db
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Jana123
+      POSTGRES_DB: employee_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: company_api
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - db
+
+    environment:
+      DATABASE_URL: postgresql://postgres:Jana123@db:5432/employee_db
+
+volumes:
+  postgres_data:
